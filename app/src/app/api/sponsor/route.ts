@@ -15,15 +15,25 @@ const ALLOWED_PACKAGES = new Set([normalizeSuiAddress(PACKAGE_ID), normalizeSuiA
 
 let enoki: EnokiClient | null = null;
 
-function onlyAllowedCalls(kindBytes: string): boolean {
+/**
+ * The Move functions a transaction calls, or null if it calls anything
+ * outside YetiSplit and the Sui framework. These are passed to Enoki as the
+ * per-request allowlist, so Enoki sponsors exactly these calls.
+ */
+function allowedTargets(kindBytes: string): string[] | null {
   try {
     const kind = bcs.TransactionKind.parse(fromBase64(kindBytes));
-    if (!kind.ProgrammableTransaction) return false;
-    return kind.ProgrammableTransaction.commands.every(
-      (c) => !c.MoveCall || ALLOWED_PACKAGES.has(normalizeSuiAddress(c.MoveCall.package)),
-    );
+    if (!kind.ProgrammableTransaction) return null;
+    const targets = new Set<string>();
+    for (const c of kind.ProgrammableTransaction.commands) {
+      if (!c.MoveCall) continue;
+      const pkg = normalizeSuiAddress(c.MoveCall.package);
+      if (!ALLOWED_PACKAGES.has(pkg)) return null;
+      targets.add(`${pkg}::${c.MoveCall.module}::${c.MoveCall.function}`);
+    }
+    return [...targets];
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -42,13 +52,15 @@ export async function POST(request: Request) {
       if (!/^0x[0-9a-fA-F]{1,64}$/.test(body.sender ?? '') || typeof body.transactionKindBytes !== 'string') {
         return Response.json({ error: 'Bad request.' }, { status: 400 });
       }
-      if (!onlyAllowedCalls(body.transactionKindBytes)) {
+      const targets = allowedTargets(body.transactionKindBytes);
+      if (!targets) {
         return Response.json({ error: 'Only YetiSplit transactions are sponsored.' }, { status: 403 });
       }
       const res = await enoki.createSponsoredTransaction({
         network: NETWORK,
         transactionKindBytes: body.transactionKindBytes,
         sender: body.sender,
+        allowedMoveCallTargets: targets,
       });
       return Response.json(res);
     }
