@@ -1,0 +1,7 @@
+node_modules/
+.next/
+move/build/
+.env
+.env*.local
+*.tsbuildinfo
+.DS_Store

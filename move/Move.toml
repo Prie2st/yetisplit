@@ -1,0 +1,9 @@
+[package]
+name = "yetisplit"
+edition = "2024"
+
+[dependencies]
+# Sui, MoveStdlib and the system packages are added implicitly by the Sui CLI.
+
+[addresses]
+yetisplit = "0x0"

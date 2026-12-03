@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#0b2540"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#0ea5e9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <g id="arm" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="22">
+      <path d="M256 256 V96"/>
+      <path d="M256 150 L214 118 M256 150 L298 118"/>
+      <path d="M256 200 L226 178 M256 200 L286 178"/>
+    </g>
+    <g id="flake" transform="rotate(30 256 256)">
+      <use href="#arm"/>
+      <use href="#arm" transform="rotate(60 256 256)"/>
+      <use href="#arm" transform="rotate(120 256 256)"/>
+      <use href="#arm" transform="rotate(180 256 256)"/>
+      <use href="#arm" transform="rotate(240 256 256)"/>
+      <use href="#arm" transform="rotate(300 256 256)"/>
+    </g>
+    <clipPath id="left"><rect x="0" y="0" width="248" height="512"/></clipPath>
+    <clipPath id="right"><rect x="264" y="0" width="248" height="512"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <g clip-path="url(#left)" stroke="#38bdf8"><use href="#flake"/></g>
+  <g clip-path="url(#right)" stroke="#ffffff"><use href="#flake"/></g>
+  <circle cx="256" cy="256" r="18" fill="#0f172a"/>
+</svg>

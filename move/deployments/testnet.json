@@ -1,0 +1,15 @@
+{
+  "network": "testnet",
+  "publishedAt": "2026-12-03",
+  "suiCliVersion": "1.85.2",
+  "packageId": "0x08640af11f39a058151aa14154dd67019ec217d863baba4494c743cc84d09a95",
+  "upgradeCapId": "0x10f519014ea0649d41b994d777aac59ceb4bf39a5bb460b9cc6fdec115f74269",
+  "publisher": "0xcd7b159a37ce0bea47caa9087277e5ed3c847fe2cabb79c06961800d810860e1",
+  "publishDigest": "GzN351s7hBFFrpybwcUPxeJ15sxXyds2yLXb4i4ymVQg",
+  "modules": ["split", "prize", "goal", "budget", "receipt"],
+  "smokeTest": {
+    "description": "split::create<SUI> 'Smoke test room'",
+    "digest": "4YUijHnvge29ZktLJXAXprmRaCXxpjagTjJv9Tx7BHfw",
+    "roomId": "0xb10a47dd7d38c96b63f3d24416769f144fad290bbdb891158746b43b78054a09"
+  }
+}
